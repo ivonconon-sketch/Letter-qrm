@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carta — 7777</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #111318; color: #f4f4f5; font-family: sans-serif; padding: 20px; }
+    .box { width: 100%; max-width: 440px; background: #1b1f27; border-radius: 16px; padding: 24px; }
+    input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 10px; border: none; font-size: 1rem; }
+    button { background: #e2b857; color: #111; font-weight: bold; cursor: pointer; }
+    #letter { display: none; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div id="lock">
+      <h2>PIN: 7777</h2>
+      <p>Escribe el código para abrir tu carta.</p>
+      <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="7777" />
+      <button onclick="abrir()">Abrir carta</button>
+      <p id="err" style="color:#f87171;"></p>
+    </div>
+    <div id="letter">
+      <h2>Para ti</h2>
+      <p>Aquí va el mensaje de tu carta.</p>
+      <audio id="song" controls loop src="https://archive.org/download/EdSheeranPhotograph/Ed%20Sheeran%20-%20Photograph.mp3"></audio>
+    </div>
+  </div>
+  <script>
+    function abrir() {
+      if (document.getElementById("pin").value.trim() === "7777") {
+        document.getElementById("lock").style.display = "none";
+        document.getElementById("letter").style.display = "block";
+        document.getElementById("song").play().catch(() => {});
+      } else {
+        document.getElementById("err").textContent = "PIN incorrecto";
+      }
+    }
+  </script>
+</body>
+</html>
